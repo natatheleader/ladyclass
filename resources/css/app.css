@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Poppins, sans-serif;
+  --font-serif: Playfair Display, serif;
+  
+  --color-soft-pink: #FFB6C1;
+  --color-rose-pink: #FFC0CB;
+  --color-dusty-rose: #C08B96;
+  --color-rose-gold: #B76E79;
+  --color-cream: #FAF0E6;
+}
+
+@layer base {
+    body {
+        @apply font-sans text-gray-800;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-serif;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply bg-rose-gold hover:bg-dusty-rose text-white font-medium px-8 py-3 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+    }
+    
+    .btn-secondary {
+        @apply bg-white hover:bg-soft-pink text-rose-gold hover:text-white font-medium px-8 py-3 rounded-full transition-all duration-300 border-2 border-rose-gold;
+    }
+    
+    .section-title {
+        @apply text-4xl md:text-5xl font-bold text-gray-800 mb-4;
+    }
+    
+    .section-subtitle {
+        @apply text-lg text-gray-600 max-w-2xl mx-auto;
+    }
+    
+    .service-card {
+        @apply bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2;
+    }
+    
+    .gradient-pink {
+        @apply bg-gradient-to-br from-soft-pink via-rose-pink to-dusty-rose;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #C08B96;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #B76E79;
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Animation for page load */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
